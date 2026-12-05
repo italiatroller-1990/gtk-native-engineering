@@ -16,26 +16,46 @@ It guides agents toward platform-native interfaces, idiomatic Rust/gtk-rs, maint
 
 ## Install
 
-### OpenCode
+The easiest way to install this skill is with the [Agent Skills CLI](https://skills.sh/). It supports OpenCode and many other coding agents.
 
-Clone the repository and place the skill in your global OpenCode skills directory:
+Requires Node.js 22.20 or later.
+
+### OpenCode — global install
+
+Available across all your projects:
 
 ```sh
-mkdir -p ~/.config/opencode/skills
-git clone https://github.com/italiatroller-1990/gtk-native-engineering.git /tmp/gtk-native-engineering
-mkdir -p ~/.config/opencode/skills/gtk-native-engineering
-cp /tmp/gtk-native-engineering/SKILL.md ~/.config/opencode/skills/gtk-native-engineering/SKILL.md
+npx skills add italiatroller-1990/gtk-native-engineering -g -a opencode
 ```
 
-For a project-local installation, copy `SKILL.md` to:
+### OpenCode — project install
 
-```text
-.opencode/skills/gtk-native-engineering/SKILL.md
+Run this from the root of the project where you want the skill:
+
+```sh
+npx skills add italiatroller-1990/gtk-native-engineering -a opencode
 ```
 
-### Agent Skills-compatible tools
+### Other agents
 
-The repository keeps `SKILL.md` at its root so it can be inspected and reused directly. Check your agent's skill installation convention before using a third-party installer.
+Replace `opencode` with the agent identifier supported by the CLI. For example, to install globally for Codex:
+
+```sh
+npx skills add italiatroller-1990/gtk-native-engineering -g -a codex
+```
+
+To see the available agents and installation options:
+
+```sh
+npx skills add --help
+```
+
+### Manual OpenCode install
+
+If you prefer not to use the CLI, copy the root `SKILL.md` into either location:
+
+- Global: `~/.config/opencode/skills/gtk-native-engineering/SKILL.md`
+- Project-local: `.opencode/skills/gtk-native-engineering/SKILL.md`
 
 ## Documentation
 
